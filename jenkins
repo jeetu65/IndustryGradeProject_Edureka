@@ -41,7 +41,7 @@ pipeline {
             steps {
                 sh '''
                 docker rm -f abc-app || true
-                docker run -d -p 8080:8080 --name abc-app abc-tomcat-app
+                docker run -d -p 9090:8080 --name abc-app abc-tomcat-app
                 '''
             }
         }
