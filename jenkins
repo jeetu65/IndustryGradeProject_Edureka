@@ -37,13 +37,16 @@ pipeline {
             }
         }
 
-        stage('Deploy Container') {
-            steps {
-                sh '''
-                docker rm -f abc-app || true
-                docker run -d -p 9090:8080 --name abc-app abc-tomcat-app
-                '''
-            }
-        }
+       stage('Deploy Container') {
+           steps {
+               sh '''
+               if [ $(docker ps -a -q -f name=abc-app) ]; then
+                   docker rm -f abc-app
+               fi
+               docker run -d -p 9090:8080 --name abc-app abc-tomcat-app
+               '''
+           }
+       }
+
     }
 }
